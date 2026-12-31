@@ -20,7 +20,7 @@ interface LibraryClientProps {
 }
 
 export function LibraryClient({ userId }: LibraryClientProps) {
-  const { books, loading, error, refresh } = useBooks()
+  const { books, progressByBookId, loading, error, refresh } = useBooks()
 
   return (
     <div className="space-y-8">
@@ -65,7 +65,12 @@ export function LibraryClient({ userId }: LibraryClientProps) {
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {books.map((book) => (
-              <BookCard key={book.id} book={book} onDeleted={refresh} />
+              <BookCard
+                key={book.id}
+                book={book}
+                progress={progressByBookId[book.id]}
+                onDeleted={refresh}
+              />
             ))}
           </div>
         )}

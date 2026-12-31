@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Download, Loader2, Trash2 } from 'lucide-react'
+import Link from 'next/link'
+import { BookOpen, Download, Loader2, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
@@ -13,11 +14,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 import { createClient } from '@/lib/client'
-import type { Book } from '@/lib/types'
+import type { Book, ReadingProgress } from '@/lib/types'
 
 interface BookCardProps {
   book: Book
+  progress?: ReadingProgress
   onDeleted: () => Promise<void> | void
 }
 
@@ -42,10 +45,16 @@ function formatDate(iso: string): string {
   return dateFormatter.format(date)
 }
 
-export function BookCard({ book, onDeleted }: BookCardProps) {
+export function BookCard({ book, progress, onDeleted }: BookCardProps) {
   const [downloading, setDownloading] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [deleting, setDeleting] = useState(false)
+
+  const canRead = book.format === 'pdf' || book.format === 'epub'
+  const percent =
+    typeof progress?.percent === 'number' && Number.isFinite(progress.percent)
+      ? Math.max(0, Math.min(100, Math.round(progress.percent)))
+      : null
 
   const handleDownload = async () => {
     setDownloading(true)
@@ -111,7 +120,10 @@ export function BookCard({ book, onDeleted }: BookCardProps) {
     <Card size="sm" className="h-full justify-between">
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
-          <CardTitle className="line-clamp-2 min-w-0 break-words" title={book.title}>
+          <CardTitle
+            className="line-clamp-2 min-w-0 break-words"
+            title={book.title}
+          >
             {book.title}
           </CardTitle>
           <span className="shrink-0 rounded-md bg-secondary px-2 py-0.5 text-[11px] font-medium tracking-wide text-secondary-foreground uppercase">
@@ -123,12 +135,30 @@ export function BookCard({ book, onDeleted }: BookCardProps) {
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="text-xs text-muted-foreground">
+      <CardContent className="space-y-2.5 text-xs text-muted-foreground">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{formatFileSize(book.file_size)}</span>
           <span aria-hidden="true">&middot;</span>
           <span>{formatDate(book.created_at)}</span>
         </div>
+
+        {canRead ? (
+          percent !== null ? (
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span>Progress</span>
+                <span className="font-medium text-foreground">{percent}%</span>
+              </div>
+              <Progress value={percent} className="h-1.5" />
+            </div>
+          ) : (
+            <p className="text-[11px] text-muted-foreground">Not started yet</p>
+          )
+        ) : (
+          <p className="text-[11px] text-muted-foreground">
+            MOBI is download-only
+          </p>
+        )}
       </CardContent>
 
       <CardFooter className="flex-wrap justify-between gap-2 border-t pt-3">
@@ -163,20 +193,33 @@ export function BookCard({ book, onDeleted }: BookCardProps) {
           </div>
         ) : (
           <>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              disabled={downloading}
-              onClick={handleDownload}
-            >
-              {downloading ? (
-                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-              ) : (
-                <Download className="size-3.5" aria-hidden="true" />
-              )}
-              Download
-            </Button>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {canRead ? (
+                <Button asChild size="sm">
+                  <Link href={`/read/${book.id}`}>
+                    <BookOpen className="size-3.5" aria-hidden="true" />
+                    Read
+                  </Link>
+                </Button>
+              ) : null}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={downloading}
+                onClick={handleDownload}
+              >
+                {downloading ? (
+                  <Loader2
+                    className="size-3.5 animate-spin"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Download className="size-3.5" aria-hidden="true" />
+                )}
+                Download
+              </Button>
+            </div>
             <Button
               type="button"
               variant="ghost"
