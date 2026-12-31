@@ -11,6 +11,7 @@ import { toast } from 'sonner'
 
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/lib/client'
+import { updateSpotlightVars } from '@/lib/spotlight'
 import type { BookFormat } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -217,11 +218,10 @@ export function BookUpload({ userId, onUploaded }: BookUploadProps) {
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
+        onPointerMove={updateSpotlightVars}
         className={cn(
-          'flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30',
-          isDragging
-            ? 'border-primary bg-primary/5'
-            : 'border-border bg-card hover:bg-muted/40'
+          'glass fluid-surface flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-dashed px-4 py-7 text-center outline-none sm:px-6 sm:py-8',
+          isDragging && 'border-primary bg-primary/15'
         )}
       >
         <input
@@ -260,7 +260,7 @@ export function BookUpload({ userId, onUploaded }: BookUploadProps) {
       </div>
 
       {items.length > 0 ? (
-        <div className="space-y-2 rounded-2xl border bg-card p-3">
+        <div className="glass space-y-2 rounded-2xl p-3">
           <div className="flex items-center justify-between gap-2 px-1">
             <p className="text-xs font-medium text-muted-foreground">Uploads</p>
             {hasFinishedItems ? (

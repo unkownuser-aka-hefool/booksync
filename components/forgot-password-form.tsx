@@ -45,7 +45,7 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
   return (
     <div className={cn('flex flex-col gap-6', className)} {...props}>
       {success ? (
-        <Card>
+        <Card className="glass">
           <CardHeader>
             <CardTitle className="font-medium text-lg tracking-normal">Check Your Email</CardTitle>
             <CardDescription>Password reset instructions sent</CardDescription>
@@ -58,7 +58,7 @@ export function ForgotPasswordForm({ className, ...props }: React.ComponentProps
           </CardContent>
         </Card>
       ) : (
-        <Card>
+        <Card className="glass">
           <CardHeader>
             <CardTitle className="font-medium text-lg tracking-normal">
               Reset Your Password

@@ -9,7 +9,7 @@ import {
 
 export function EmptyLibrary() {
   return (
-    <Card className="mx-auto w-full max-w-md text-center">
+    <Card className="glass mx-auto w-full max-w-md text-center ring-0">
       <CardHeader className="items-center">
         <BookOpen
           className="mb-2 size-8 text-muted-foreground"

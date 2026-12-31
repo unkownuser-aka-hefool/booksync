@@ -16,6 +16,7 @@ import {
 } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { createClient } from '@/lib/client'
+import { updateSpotlightVars } from '@/lib/spotlight'
 import type { Book, ReadingProgress } from '@/lib/types'
 
 interface BookCardProps {
@@ -117,7 +118,11 @@ export function BookCard({ book, progress, onDeleted }: BookCardProps) {
   }
 
   return (
-    <Card size="sm" className="h-full justify-between">
+    <Card
+      size="sm"
+      onPointerMove={updateSpotlightVars}
+      className="glass fluid-surface h-full justify-between ring-0"
+    >
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
           <CardTitle

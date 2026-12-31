@@ -119,11 +119,231 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
     @apply font-sans;
-    }
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* BookSync Ambient Background (Dashboard & Auth only)                        */
+/* -------------------------------------------------------------------------- */
+
+.ambient-shell {
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: linear-gradient(135deg, #131135 0%, #2a185b 48%, #0d3c4c 100%);
+  color: #f4f6ff;
+
+  /* High-contrast theme tokens inside the ambient shell */
+  --foreground: #f4f6ff;
+  --card-foreground: #f4f6ff;
+  --popover: #1c193f;
+  --popover-foreground: #f4f6ff;
+  --primary: #c4b5fd;
+  --primary-foreground: #171338;
+  --secondary: rgba(255, 255, 255, 0.14);
+  --secondary-foreground: #f4f6ff;
+  --muted: rgba(255, 255, 255, 0.1);
+  --muted-foreground: #cbd5e1;
+  --accent: rgba(255, 255, 255, 0.16);
+  --accent-foreground: #f8fafc;
+  --destructive: #fca5a5;
+  --border: rgba(255, 255, 255, 0.18);
+  --input: rgba(255, 255, 255, 0.18);
+  --ring: rgba(196, 181, 253, 0.75);
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.ambient-blob-indigo {
+  top: -12%;
+  left: -10%;
+  width: min(58vw, 620px);
+  height: min(58vw, 620px);
+  background: radial-gradient(circle, #4f46e5 0%, rgba(79, 70, 229, 0) 70%);
+  animation: ambient-drift-1 26s ease-in-out infinite alternate;
+}
+
+.ambient-blob-violet {
+  top: 28%;
+  right: -12%;
+  width: min(54vw, 580px);
+  height: min(54vw, 580px);
+  background: radial-gradient(circle, #9333ea 0%, rgba(147, 51, 234, 0) 70%);
+  animation: ambient-drift-2 32s ease-in-out infinite alternate;
+}
+
+.ambient-blob-teal {
+  bottom: -14%;
+  left: 22%;
+  width: min(60vw, 640px);
+  height: min(60vw, 640px);
+  background: radial-gradient(circle, #14b8a6 0%, rgba(20, 184, 166, 0) 70%);
+  animation: ambient-drift-3 28s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(8vw, 6vh, 0) scale(1.12);
+  }
+}
+
+@keyframes ambient-drift-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-7vw, -5vh, 0) scale(0.95);
+  }
+}
+
+@keyframes ambient-drift-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-6vw, -7vh, 0) scale(1.1);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reusable Glass Surface                                                     */
+/* -------------------------------------------------------------------------- */
+
+.glass {
+  background: rgba(24, 21, 56, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 34px -14px rgba(5, 4, 20, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fluid Hover & Cursor-Following Spotlight                                   */
+/* -------------------------------------------------------------------------- */
+
+.fluid-surface {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 220ms ease;
+}
+
+.fluid-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.16),
+    transparent 70%
+  );
+}
+
+.fluid-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fluid-surface:focus-visible {
+  outline: 2px solid rgba(196, 181, 253, 0.9);
+  outline-offset: 2px;
+  border-color: rgba(196, 181, 253, 0.65);
+  box-shadow:
+    0 16px 36px -14px rgba(5, 4, 20, 0.72),
+    0 0 0 4px rgba(196, 181, 253, 0.22);
+}
+
+.fluid-btn {
+  transition:
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.fluid-btn:focus-visible {
+  outline: 2px solid rgba(196, 181, 253, 0.9);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fluid-surface:hover {
+    transform: translate3d(0, -4px, 0) scale(1.015);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow:
+      0 20px 44px -16px rgba(5, 4, 20, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .fluid-surface:hover::before {
+    opacity: 1;
+  }
+
+  .fluid-btn:not(:disabled):hover {
+    transform: translate3d(0, -1px, 0) scale(1.02);
+  }
+
+  .fluid-btn:not(:disabled):active {
+    transform: translate3d(0, 0, 0) scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-blob {
+    animation: none !important;
+  }
+
+  .fluid-surface,
+  .fluid-surface::before,
+  .fluid-btn {
+    transition: none !important;
+  }
+
+  .fluid-surface:hover,
+  .fluid-btn:not(:disabled):hover,
+  .fluid-btn:not(:disabled):active {
+    transform: none !important;
+  }
+
+  .fluid-surface:hover::before {
+    opacity: 0 !important;
+  }
 }

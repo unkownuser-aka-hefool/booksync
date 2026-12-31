@@ -49,7 +49,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 
   return (
     <div className={cn('flex flex-col gap-6', className)} {...props}>
-      <Card>
+      <Card className="glass">
         <CardHeader>
           <CardTitle className="font-medium text-lg tracking-normal">Sign in</CardTitle>
           <CardDescription>Enter your email below to sign in to your account</CardDescription>
