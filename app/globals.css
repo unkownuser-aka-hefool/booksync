@@ -136,26 +136,26 @@
   position: relative;
   min-height: 100svh;
   overflow-x: clip;
-  background: linear-gradient(135deg, #131135 0%, #2a185b 48%, #0d3c4c 100%);
-  color: #f4f6ff;
+  background: linear-gradient(135deg, #1c120c 0%, #332015 48%, #261912 100%);
+  color: #f8f1e7;
 
-  /* High-contrast theme tokens inside the ambient shell */
-  --foreground: #f4f6ff;
-  --card-foreground: #f4f6ff;
-  --popover: #1c193f;
-  --popover-foreground: #f4f6ff;
-  --primary: #c4b5fd;
-  --primary-foreground: #171338;
-  --secondary: rgba(255, 255, 255, 0.14);
-  --secondary-foreground: #f4f6ff;
-  --muted: rgba(255, 255, 255, 0.1);
-  --muted-foreground: #cbd5e1;
-  --accent: rgba(255, 255, 255, 0.16);
-  --accent-foreground: #f8fafc;
+  /* High-contrast warm theme tokens inside the ambient shell */
+  --foreground: #f8f1e7;
+  --card-foreground: #f8f1e7;
+  --popover: #241710;
+  --popover-foreground: #f8f1e7;
+  --primary: #d6a979;
+  --primary-foreground: #1e130c;
+  --secondary: rgba(248, 241, 231, 0.14);
+  --secondary-foreground: #f8f1e7;
+  --muted: rgba(248, 241, 231, 0.1);
+  --muted-foreground: #d6c5b3;
+  --accent: rgba(248, 241, 231, 0.16);
+  --accent-foreground: #fdf8f2;
   --destructive: #fca5a5;
-  --border: rgba(255, 255, 255, 0.18);
-  --input: rgba(255, 255, 255, 0.18);
-  --ring: rgba(196, 181, 253, 0.75);
+  --border: rgba(248, 241, 231, 0.18);
+  --input: rgba(248, 241, 231, 0.18);
+  --ring: rgba(214, 169, 121, 0.78);
 }
 
 .ambient-bg {
@@ -174,30 +174,30 @@
   will-change: transform;
 }
 
-.ambient-blob-indigo {
+.ambient-blob-espresso {
   top: -12%;
   left: -10%;
   width: min(58vw, 620px);
   height: min(58vw, 620px);
-  background: radial-gradient(circle, #4f46e5 0%, rgba(79, 70, 229, 0) 70%);
+  background: radial-gradient(circle, #7c4a2d 0%, rgba(124, 74, 45, 0) 70%);
   animation: ambient-drift-1 26s ease-in-out infinite alternate;
 }
 
-.ambient-blob-violet {
+.ambient-blob-amber {
   top: 28%;
   right: -12%;
   width: min(54vw, 580px);
   height: min(54vw, 580px);
-  background: radial-gradient(circle, #9333ea 0%, rgba(147, 51, 234, 0) 70%);
+  background: radial-gradient(circle, #a86b3a 0%, rgba(168, 107, 58, 0) 70%);
   animation: ambient-drift-2 32s ease-in-out infinite alternate;
 }
 
-.ambient-blob-teal {
+.ambient-blob-copper {
   bottom: -14%;
   left: 22%;
   width: min(60vw, 640px);
   height: min(60vw, 640px);
-  background: radial-gradient(circle, #14b8a6 0%, rgba(20, 184, 166, 0) 70%);
+  background: radial-gradient(circle, #8b5e3c 0%, rgba(139, 94, 60, 0) 70%);
   animation: ambient-drift-3 28s ease-in-out infinite alternate;
 }
 
@@ -233,18 +233,18 @@
 /* -------------------------------------------------------------------------- */
 
 .glass {
-  background: rgba(24, 21, 56, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(38, 24, 16, 0.88);
+  border: 1px solid rgba(248, 241, 231, 0.16);
   box-shadow:
-    0 12px 34px -14px rgba(5, 4, 20, 0.6),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 12px 34px -14px rgba(10, 6, 3, 0.65),
+    inset 0 1px 0 rgba(248, 241, 231, 0.12);
 }
 
 @supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
   .glass {
-    background: rgba(255, 255, 255, 0.08);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    backdrop-filter: blur(16px) saturate(140%);
+    background: rgba(248, 241, 231, 0.07);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
   }
 }
 
@@ -282,12 +282,12 @@
 }
 
 .fluid-surface:focus-visible {
-  outline: 2px solid rgba(196, 181, 253, 0.9);
+  outline: 2px solid rgba(214, 169, 121, 0.92);
   outline-offset: 2px;
-  border-color: rgba(196, 181, 253, 0.65);
+  border-color: rgba(214, 169, 121, 0.68);
   box-shadow:
-    0 16px 36px -14px rgba(5, 4, 20, 0.72),
-    0 0 0 4px rgba(196, 181, 253, 0.22);
+    0 16px 36px -14px rgba(10, 6, 3, 0.72),
+    0 0 0 4px rgba(214, 169, 121, 0.22);
 }
 
 .fluid-btn {
@@ -300,7 +300,7 @@
 }
 
 .fluid-btn:focus-visible {
-  outline: 2px solid rgba(196, 181, 253, 0.9);
+  outline: 2px solid rgba(214, 169, 121, 0.92);
   outline-offset: 2px;
 }
 
